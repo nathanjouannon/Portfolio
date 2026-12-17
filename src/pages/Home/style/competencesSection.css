@@ -83,6 +83,7 @@
 .home-competence-item-link {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   width: 100%;
   text-decoration: none;
@@ -125,6 +126,44 @@
   border-color: color-mix(in srgb, var(--bleu-700) 46%, transparent);
 }
 
+.home-competence-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.home-competence-gauge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.home-competence-gauge-track {
+  width: 64px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bleu-400) 45%, transparent);
+  overflow: hidden;
+}
+
+.home-competence-gauge-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--bleu-700, var(--bleu-800));
+}
+
+.home-competence-gauge-value {
+  min-width: 3.6em;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bleu-800);
+  font-variant-numeric: tabular-nums;
+}
+
 .home-competence-icon {
   width: 34px;
   height: 34px;
@@ -152,6 +191,10 @@
 }
 
 @media (max-width: 720px) {
+  .home-competence-gauge-track {
+    width: 40px;
+  }
+
   .home-section-competences {
     padding: 16px;
     border-radius: 20px;

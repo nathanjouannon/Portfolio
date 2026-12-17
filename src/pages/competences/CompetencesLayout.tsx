@@ -38,6 +38,7 @@ export default function CompetencesLayout() {
                             style={{ width: `${item.note * 10}%` }}
                           />
                         </div>
+                        <span className="competence-gauge-value">{item.note}/10</span>
                       </div>
                     </Link>
                   </li>

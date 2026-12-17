@@ -418,6 +418,16 @@
   transition: width 320ms ease;
 }
 
+.competence-gauge-value {
+  min-width: 3.6em;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bleu-800);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
 /* Gauges */
 @property --gauge-target {
   syntax: '<percentage>';

@@ -15,12 +15,27 @@ export default function CompetencesSection() {
               {group.items.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="home-competence-item-link">
-                    <span className="home-competence-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none">
-                        {item.icon}
-                      </svg>
+                    <span className="home-competence-main">
+                      <span className="home-competence-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                          {item.icon}
+                        </svg>
+                      </span>
+                      <span>{item.label}</span>
                     </span>
-                    <span>{item.label}</span>
+                    <span
+                      className="home-competence-gauge"
+                      role="img"
+                      aria-label={`Niveau de maîtrise : ${item.note} sur 10`}
+                    >
+                      <span className="home-competence-gauge-track">
+                        <span
+                          className="home-competence-gauge-fill"
+                          style={{ width: `${item.note * 10}%` }}
+                        />
+                      </span>
+                      <span className="home-competence-gauge-value">{item.note}/10</span>
+                    </span>
                   </Link>
                 </li>
               ))}
