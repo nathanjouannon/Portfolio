@@ -7,19 +7,37 @@ export default function ProjectsSection() {
     <section className="home-section-projects" aria-labelledby="home-projects">
       <h1 id="home-projects">Projets</h1>
 
-      <div className="home-projects-grid">
-        {projects.map((project) => (
-          <div key={project.slug}>
-            <Link className="home-projects-item-link" to={`/projet/${project.slug}`}>
+      <ul className="home-projects-list">
+        {projects.map((project, index) => (
+          <li key={project.slug}>
+            <Link className="home-projects-row" to={`/projet/${project.slug}`}>
+              <span className="home-projects-num" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="home-projects-name">{project.name}</span>
               <span className="home-projects-icon" aria-hidden="true">
                 {project.icon}
               </span>
-              <h2>{project.name}</h2>
-              <p>Découvrir ce projet en détail</p>
+              <span className="home-projects-more">
+                Plus de détail
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14 M13 6l6 6-6 6" />
+                </svg>
+              </span>
             </Link>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <Link to="/projets" className="home-projects-cta">
         Voir la page des projets
