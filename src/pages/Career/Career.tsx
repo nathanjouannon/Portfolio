@@ -155,13 +155,9 @@ export default function Career() {
   return (
     <section className="career-page" aria-labelledby="career-title">
       <div className="career-shell">
-        <p className="career-kicker">Mon parcours professionnel</p>
         <h1 id="career-title" className="career-title">
-          Carrière
+          Parcours
         </h1>
-        <p className="career-intro">
-          Découvrez les étapes clés de mon parcours, du plus récent au plus ancien.
-        </p>
 
         <div className="career-timeline-wrap" aria-label="Frise chronologique de parcours">
           <ol className="career-timeline" role="list">

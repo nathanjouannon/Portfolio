@@ -44,31 +44,13 @@
   filter: blur(8px);
 }
 
-.career-kicker {
-  margin: 0;
-  color: color-mix(in srgb, var(--bleu-700) 78%, transparent);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.74rem;
-  letter-spacing: 0.08rem;
-  text-transform: uppercase;
-}
-
 .career-title {
-  margin: 0.45rem 0 0;
-  color: var(--black-900);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  margin: 0 0 32px;
+  color: var(--bleu-900);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3rem);
   line-height: 1.05;
   text-shadow: 0 2px 4px color-mix(in srgb, var(--bleu-200) 45%, transparent);
-}
-
-.career-intro {
-  margin: 0.8rem 0 0;
-  max-width: 54ch;
-  color: color-mix(in srgb, var(--black-700) 86%, transparent);
-  font-family: 'Inter', sans-serif;
-  font-size: 1rem;
-  line-height: 1.55;
 }
 
 .career-timeline-wrap {
