@@ -71,7 +71,7 @@ export const competenceGroups: CompetenceGroup[] = [
   },
   {
     id: 'technical-skills-title',
-    title: 'Compétences techniques',
+    title: 'Compétences techniques / métier',
     items: [
       {
         to: '/competences/conception-architecture-logicielle',

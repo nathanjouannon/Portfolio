@@ -14,7 +14,10 @@ export default function ProjectsSection() {
               <span className="home-projects-num" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="home-projects-name">{project.name}</span>
+              <span className="home-projects-text">
+                <span className="home-projects-name">{project.name}</span>
+                <span className="home-projects-desc">{project.description}</span>
+              </span>
               <span className="home-projects-icon" aria-hidden="true">
                 {project.icon}
               </span>

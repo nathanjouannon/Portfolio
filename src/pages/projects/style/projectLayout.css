@@ -173,7 +173,7 @@
 
 .project-link {
   width: 100%;
-  min-height: 13rem;
+  min-height: 16rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -213,7 +213,15 @@
   color: color-mix(in srgb, var(--black-800) 95%, transparent);
   font-family: var(--font-body);
   font-size: 1rem;
+  font-weight: 600;
   line-height: 1.45;
+}
+
+.project-summary {
+  color: color-mix(in srgb, var(--black-800) 78%, transparent);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 @keyframes project-card-enter {

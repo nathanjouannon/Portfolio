@@ -19,6 +19,7 @@ export default function ProjectLayout() {
                     {project.icon}
                   </span>
                   <span className="project-label">{project.name}</span>
+                  <span className="project-summary">{project.description}</span>
                 </Link>
               </li>
             ))}

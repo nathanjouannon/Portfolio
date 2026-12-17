@@ -3,6 +3,7 @@ import type { ReactElement } from 'react'
 export type ProjectItem = {
   name: string
   slug: string
+  description: string
   icon: ReactElement
 }
 
@@ -10,6 +11,8 @@ export const projects: ProjectItem[] = [
   {
     name: 'Admin hbond',
     slug: 'admin-hbond',
+    description:
+      "Application web d'administration pour les équipes internes de hbond : validation des comptes, remises, communication stats...",
     icon: (
       <svg className="project-icon" viewBox="0 0 24 24" fill="none">
         <rect x="3.5" y="4" width="17" height="16" rx="2" />
@@ -23,6 +26,8 @@ export const projects: ProjectItem[] = [
   {
     name: 'MPMT',
     slug: 'mpmt',
+    description:
+      "Plateforme de gestion de projet collaboratif pour les équipes de développement, conçue en full stack jusqu'à la CI/CD.",
     icon: (
       <svg className="project-icon" viewBox="0 0 24 24" fill="none">
         <circle cx="6" cy="7" r="2" />
@@ -35,6 +40,8 @@ export const projects: ProjectItem[] = [
   {
     name: 'ShopWise',
     slug: 'shopwise',
+    description:
+      'Plateforme SaaS web et mobile pour les commerces de proximité : stocks, ventes, gestion desrendez-vous et recommandations.',
     icon: (
       <svg className="project-icon" viewBox="0 0 24 24" fill="none">
         <circle cx="9.5" cy="19" r="1.2" />
@@ -47,6 +54,8 @@ export const projects: ProjectItem[] = [
   {
     name: "O'Fit",
     slug: 'o-fit',
+    description:
+      "Pilotage de projet d'une application de santé connectée destinée à un public varié, des jeunes adultes aux seniors.",
     icon: (
       <svg className="project-icon" viewBox="0 0 24 24" fill="none">
         <circle cx="12" cy="12" r="8.5" />
@@ -57,6 +66,8 @@ export const projects: ProjectItem[] = [
   {
     name: 'Application hbond',
     slug: 'application-hbond',
+    description:
+      'Application mobile React Native (iOS et Android) de hbond, dédiée aux professionnels du sport.',
     icon: (
       <svg className="project-icon" viewBox="0 0 24 24" fill="none">
         <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
