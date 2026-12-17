@@ -5,52 +5,27 @@
 }
 
 .competences-shell {
-  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1306px;
   margin: 0 auto;
-  overflow: hidden;
-  padding: clamp(1.4rem, 3.5vw, 3rem);
-  border-radius: 2.8rem;
-  background:
-    linear-gradient(
-      150deg,
-      color-mix(in srgb, var(--bleu-50) 92%, transparent),
-      color-mix(in srgb, var(--bleu-100) 84%, transparent)
-    ),
-    color-mix(in srgb, var(--bleu-50) 90%, transparent);
-  backdrop-filter: blur(24px);
-  box-shadow:
-    0 44px 84px -70px color-mix(in srgb, var(--black-900) 32%, transparent),
-    inset 1px 1px 0 color-mix(in srgb, var(--bleu-50) 70%, transparent);
-}
-
-.competences-shell::after {
-  content: '';
-  position: absolute;
-  width: clamp(11rem, 32vw, 17rem);
-  height: clamp(11rem, 32vw, 17rem);
-  top: -18%;
-  right: -10%;
-  pointer-events: none;
-  border-radius: 999px;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--bleu-300) 42%, transparent),
-    transparent 70%
-  );
-  filter: blur(8px);
-}
-
-.competences-kicker {
-  margin: 0;
-  color: color-mix(in srgb, var(--bleu-700) 80%, transparent);
+  padding: 48px;
+  border-radius: 48px;
+  background: color-mix(in srgb, var(--bleu-50) 98%, var(--bleu-100));
+  box-shadow: 0 22px 44px color-mix(in srgb, var(--bleu-900) 8%, transparent);
+  color: var(--black-800);
   font-family: var(--font-body);
-  font-size: 0.74rem;
-  letter-spacing: 0.08rem;
-  text-transform: uppercase;
 }
 
-.competences-title {
-  margin: 0.45rem 0 0;
+.competences-shell h2,
+.competences-shell h3 {
+  font-family: var(--font-display);
+  color: var(--bleu-900);
+  line-height: 1.3;
+}
+
+.competences-shell h1.competences-title {
+  margin: 0 0 32px;
   color: var(--bleu-900);
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.5rem);
@@ -58,172 +33,308 @@
   text-shadow: 0 2px 4px color-mix(in srgb, var(--bleu-200) 45%, transparent);
 }
 
-.competences-grid {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 2.8vw, 2rem);
-  margin-top: clamp(1.4rem, 4vw, 2.4rem);
+.competences-shell h2 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  font-weight: 600;
 }
 
-.competence-list {
-  position: relative;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.9rem;
-  color: color-mix(in srgb, var(--black-800) 90%, transparent);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.55;
+.competences-shell h2#technical-skills-title {
+  margin-top: 40px;
 }
-.competence-block-title {
-  position: relative;
+
+.competences-shell h3 {
   margin: 0;
-  color: var(--bleu-900);
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2.3vw, 1.6rem);
-  line-height: 1.2;
+  font-size: 17px;
+  font-weight: 600;
 }
 
-.competence-list-human {
-  display: flex;
+.competences-shell ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.competence-list-technical {
-  display: flex;
-}
+/* Couleurs des illustrations SVG */
+.ci-f-p { fill: var(--bleu-700); }
+.ci-s-p { stroke: var(--bleu-700); }
+.ci-f-d { fill: var(--bleu-900); }
+.ci-s-d { stroke: var(--bleu-900); }
+.ci-f-l { fill: var(--bleu-300); }
+.ci-s-l { stroke: var(--bleu-300); }
+.ci-f-m { fill: var(--bleu-500); }
+.ci-s-m { stroke: var(--bleu-500); }
+.ci-f-w { fill: var(--bleu-50); }
+.ci-s-w { stroke: var(--bleu-50); }
 
-.competence-item {
-  /* flex: 0 1 clamp(12rem, 20vw, 14rem);
-  min-height: 14rem; */
-  width: 16rem;
-  min-height: 16rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 1.2rem;
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--bleu-50) 90%, transparent),
-      color-mix(in srgb, var(--bleu-100) 76%, transparent)
-    ),
-    color-mix(in srgb, var(--bleu-50) 84%, transparent);
-  box-shadow:
-    0 16px 28px -24px color-mix(in srgb, var(--black-900) 30%, transparent),
-    inset 1px 1px 0 color-mix(in srgb, var(--bleu-50) 82%, transparent);
+/* Cartes */
+.ci-link,
+.ci-mob,
+.ci-pipe {
+  cursor: pointer;
   transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
-  opacity: 0;
-  transform: translateY(16px) scale(0.98);
-  animation: competence-card-enter 520ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    transform 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s;
 }
 
-.competence-item:nth-child(1) {
-  animation-delay: 40ms;
-}
-
-.competence-item:nth-child(2) {
-  animation-delay: 110ms;
-}
-
-.competence-item:nth-child(3) {
-  animation-delay: 180ms;
-}
-
-.competence-item:nth-child(4) {
-  animation-delay: 250ms;
-}
-
-.competence-item:nth-child(5) {
-  animation-delay: 320ms;
-}
-
-.competence-item:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 20px 30px -24px color-mix(in srgb, var(--black-900) 38%, transparent),
-    inset 1px 1px 0 color-mix(in srgb, var(--bleu-50) 82%, transparent);
-}
-
-.competence-link {
-  width: 100%;
-  min-height: 14rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.95rem;
-  padding: 1.15rem 1rem;
+.ci-link {
+  display: block;
+  color: inherit;
   text-decoration: none;
+  border-radius: 8px;
+}
+
+.ci-link:hover,
+.ci-screen:hover {
   color: inherit;
 }
 
-.competence-logo {
-  width: clamp(6.6rem, 10vw, 7.4rem);
-  height: clamp(6.6rem, 10vw, 7.4rem);
-  display: inline-flex;
+/* Même effet au survol que la page Projets */
+.ci-link:hover,
+.ci-link:focus-visible,
+.ci-mob:hover,
+.ci-mob:has(:focus-visible),
+.ci-pipe:hover,
+.ci-pipe:has(:focus-visible) {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 16px var(--bleu-200);
+}
+
+
+.ci-link:focus-visible,
+.ci-screen:focus-visible {
+  outline: 3px solid var(--bleu-700);
+  outline-offset: 6px;
+}
+
+.ci-lab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.ci-gauge {
+  align-self: stretch;
+  display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--bleu-800);
+  gap: 12px;
+}
+
+.ci-bar {
+  flex: 1;
+  max-width: 170px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bleu-300);
+  overflow: hidden;
+}
+
+.ci-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--bleu-700);
+}
+
+.ci-note {
+  flex: none;
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 0.04rem;
+  color: var(--bleu-700);
+}
+
+.ci-human {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+
+.ci-tech {
+  display: grid;
+  grid-template-columns: 214px repeat(3, minmax(0, 1fr));
+  gap: 48px 40px;
+}
+
+/* Mobile */
+.ci-mob {
+  grid-row: span 2;
+  box-sizing: border-box;
+  padding: 9px;
+  border-radius: 40px;
+  background: color-mix(in srgb, var(--bleu-900) 85%, var(--black-800));
+}
+
+.ci-screen {
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 32px;
+  background: var(--bleu-700);
+  padding: 12px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.ci-screen h3,
+.ci-screen .ci-note {
+  color: var(--bleu-50);
+}
+
+.ci-screen .ci-gauge {
+  gap: 8px;
+}
+
+.ci-screen .ci-bar {
+  background: color-mix(in srgb, var(--bleu-50) 35%, transparent);
+}
+
+.ci-screen .ci-bar i {
+  background: var(--bleu-50);
+}
+
+.ci-notch {
+  width: 68px;
+  height: 18px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bleu-900) 85%, var(--black-800));
+}
+
+.ci-fill {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.ci-line {
+  flex: 1;
+  min-height: 16px;
+  max-height: 24px;
+  border-radius: 5px;
+  background: var(--bleu-50);
+}
+
+.ci-line-dim {
+  background: var(--bleu-500);
+  opacity: 0.45;
+}
+
+/* Pipeline */
+.ci-pipe {
+  grid-column: span 3;
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: var(--bleu-900);
+  padding: 28px 30px 22px;
+}
+
+.ci-pipe h3 {
+  color: var(--bleu-50);
+  font-size: 21px;
+}
+
+.ci-pipe .ci-bar {
+  max-width: 340px;
+  background: color-mix(in srgb, var(--bleu-900) 70%, var(--black-800));
+}
+
+.ci-pipe .ci-bar i {
+  background: var(--bleu-500);
+}
+
+.ci-pipe .ci-note {
+  color: var(--bleu-300);
+}
+
+/* Comme .project-duo / .project-ticket : fond bleu-200 au survol */
+.ci-link:hover,
+.ci-link:focus-visible {
+  background: var(--bleu-200);
+}
+
+.ci-pipe .ci-link:hover,
+.ci-pipe .ci-link:focus-visible {
   background: transparent;
+}
+
+/* Le bandeau gère déjà l'effet : pas de second effet sur son lien interne */
+.ci-pipe .ci-link:hover,
+.ci-pipe .ci-link:focus-visible {
+  transform: none;
   box-shadow: none;
 }
 
-.competence-icon {
-  width: clamp(4.7rem, 8.4vw, 5.4rem);
-  height: clamp(4.7rem, 8.4vw, 5.4rem);
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.15;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.competence-label {
-  color: color-mix(in srgb, var(--black-800) 95%, transparent);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-@keyframes competence-card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .competence-item {
-    opacity: 1;
+  .ci-link,
+  .ci-mob,
+  .ci-pipe {
+    transition: none;
+  }
+
+  .ci-link:hover,
+  .ci-link:focus-visible,
+  .ci-mob:hover,
+  .ci-mob:has(:focus-visible),
+  .ci-pipe:hover,
+  .ci-pipe:has(:focus-visible) {
     transform: none;
-    animation: none;
   }
 }
 
-@media (max-width: 900px) {
-  .competence-item {
-    flex-basis: 100%;
-    max-width: 100%;
-    min-height: 13rem;
+@media (max-width: 1180px) {
+  .competences-shell {
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .ci-human,
+  .ci-tech {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .competence-link {
-    min-height: 13rem;
+  .ci-pipe {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .ci-mob {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 760px) {
+  .competences-shell {
+    padding: 28px 20px 40px;
+    border-radius: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ci-human,
+  .ci-tech {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ci-mob {
+    grid-row: auto;
+    justify-self: center;
+    width: 214px;
+    min-height: 460px;
+  }
+
+  .ci-pipe {
+    padding: 22px 16px;
   }
 }
