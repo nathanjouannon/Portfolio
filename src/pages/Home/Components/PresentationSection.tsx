@@ -17,38 +17,41 @@ export default function PresentationSection({ titleRef }: PresentationSectionPro
           <p>
             Je suis convaincu que la réussite d’un projet complexe, quel que soit le domaine, est en
             grande partie permise par la cohésion des équipes et le respect que les uns ont envers
-            les autres. Considérer chaque collaborateur d’égal à égal est pour moi indispensable.
-            Cette approche permet à chacun d’écouter et de prendre en compte les avis des autres
-            collaborateurs. C’est ainsi que l’on tire profit de l’intelligence collective.
+            les autres. C’est pourquoi je considère le respect et l’écoute des autres comme une
+            valeurs essentiel. je considère qu’il est primordiale de se positionner en tout temps
+            dans une position d’égale à égale avec toutes les personne qui forment une équipe. Ainsi
+            tous les avis et toute les idée sont écouté et personne n’est mis de coté. je suis
+            convaincus qu’en respectant ces valeurs qui sont les miennes la production est garantie.
             <br />
             <br />
-            Mon tempérament perfectionniste me pousse à livrer un travail de qualité, optimisé et
-            pérenne. La rigueur et la persévérance sont deux qualités que j’ai acquises, comme les
-            autres, tout au long de mon parcours de sportif de haut niveau. La concurrence oblige à
-            transformer l’exigence en habitude et à maintenir une résilience constante face aux
-            différents défis techniques auxquels nous pouvons faire face.
+            Mon perfectionisme me pousse à livrer un travail de qualité, optimisé et pérenne. La
+            rigueur et la persévérance sont deux qualités que j’ai acquises, comme les autres, tout
+            au long de mon parcours de sportif de haut niveau. La concurrence qu’on trouve dans le
+            sport de haut niveau force l’exigence et ne laisse d’autres choix que d’être résilient.
+            Cette résilience est une compétence qui s’applique bien aux projets logiciel.
           </p>
         </div>
         <div>
           <h2>Mes principales qualités humaines</h2>
           <p>
-            Mon parcours est marqué par une capacité d’adaptation et une autonomie éprouvées au sein
-            d’environnements exigeants. Mon expérience en alternance, au sein d’une start-up
-            comptant 5 personnes, m’a permis d’évoluer grâce à des échanges directs avec la
-            direction technique et stratégique. Cette proximité avec le CEO a affiné mon sens de
-            l’écoute active, me permettant de traduire des besoins métier en spécifications
-            techniques claires.
+            Mon passé de sportif professionnel m’as permis d’acquérir une bonne capacité
+            d’adaptation et une autonomie dans de nombreuse situations. Mon expérience en
+            alternance, au sein d’une start-up comme Hbond comptant moins de 5 personnes, m’a permis
+            d’évoluer grâce à des échanges directs avec la direction technique et stratégique. Cette
+            proximité avec le CEO l’as aidé à affiné mon sens de l’écoute active, me permettant de
+            traduire des besoins métier en spécifications techniques claires.
             <br />
             <br />
             Dans ce contexte de start-up, j’ai su faire preuve d’une grande autonomie. Le nombre
             réduit de personnes dans l’équipe de développement m’a permis de prendre des initiatives
-            structurées et d'assurer une gestion proactive des priorités. Ce sens de l’organisation
-            est le prolongement naturel de mon double projet :
+            et d'assurer une gestion proactive des priorités. Ce sens de l’organisation est le
+            prolongement naturel de mon double projet :
             <br />
-            la conciliation entre le projet de sport de haut niveau et un cursus de Mastère Expert
-            en ingénierie logicielle exige une discipline et une hiérarchisation des tâches. C’est
-            cette expertise dans la gestion du temps et des responsabilités que j’investis
-            aujourd’hui dans le pilotage de projets techniques complexes.
+            le fait de mener à la fois un projet de sport de haut niveau et un cursus de Mastère
+            Expert en ingénierie logicielle exige une discipline et une hiérarchisation des tâches.
+            Sans cette qualité il ne serais pas possible de mener les deux projets de front. C’est
+            cette qualité de gestion du temps et des taches que j’investis aujourd’hui dans le
+            pilotage de projets techniques.
           </p>
         </div>
         <div>
@@ -56,8 +59,9 @@ export default function PresentationSection({ titleRef }: PresentationSectionPro
           <p>
             Mes centres d’intérêts sont très tournés vers le sport. J’ai depuis le plus jeune âge
             évolué dans un environnement sportif et montagnard. Originaire des Hautes-Alpes, j’ai
-            dès l’âge de 2 ans chaussé mes premiers skis. Ce n’était que le début d’un ensemble de
-            découvertes sportives.
+            dès l’âge de 2 ans chaussé mes premiers skis. Ce n’était que le début d’une grande
+            histoire d’amour avec le sport.
+            <br />
             <br />
             Aujourd’hui, je pratique quotidiennement tout un ensemble de sports tels que le vélo, le
             trail et le ski. La pratique de ces différents sports et mon inscription dans un club de
@@ -76,28 +80,29 @@ export default function PresentationSection({ titleRef }: PresentationSectionPro
             pelotons professionnels en cyclisme. Ces évolutions résultent directement d'études de
             rendement menées par les équipes professionnelles. Ce croisement entre innovation
             technologique et matérielle mêlé à la physique et la mécanique est l’un de mes
-            principaux intérêts.
+            principaux centre d’intérêts.
           </p>
         </div>
         <div>
           <h2>Mon projet professionnel</h2>
           <p>
-            Suite à mon expérience acquise au sein d’équipes réduites comme celles que l’on peut
-            trouver en start-up, j’envisage mon parcours professionnel selon deux axes. Tous deux
+            Suite à mon expérience au sein d’équipes réduites comme j’ai eu l’occasion de réalisé
+            dans la start-up Hbond, j’envisage mon parcours professionnel selon deux axes. Tous deux
             portés par une volonté de montée en compétence et d’accumuler les expériences.
             <br />
-            <br />À court terme, je souhaite intégrer des équipes d’ingénierie logicielle plus
-            grandes dans des entreprises plus évoluées. En effet, après mon expérience en alternance
-            dans une start-up, je suis convaincu que l’immersion au sein d’une plus grande
-            organisation me permettra d’acquérir une expérience sur des problématiques de passage à
-            l’échelle, des architectures plus complexes et des méthodologies de travail adaptées à
-            la collaboration à grande échelle.
+            <br />
+            À court terme, je souhaite intégrer des équipes d’ingénierie logicielle plus grandes
+            dans des entreprises plus évoluées. En effet, après mon expérience en alternance dans
+            une start-up, je suis convaincu que l’immersion au sein d’une plus grande organisation
+            me permettra d’acquérir une expérience sur des problématiques de passage à l’échelle,
+            des architectures plus complexes et des méthodologies de travail adaptées à la
+            collaboration à grande échelle.
             <br />
             <br />
             Par ailleurs, mon attrait pour l’entrepreneuriat me fait envisager, si l’opportunité se
-            présente, de co-fonder une entreprise tech. Si un projet suscite une forte adhésion et
-            s'aligne avec mes ambitions, j’apporterais mon expertise technique et opérationnelle, en
-            synergie avec des partenaires experts dans leurs domaines respectifs.
+            présente, de co-fonder une entreprise tech. Si un projet me plait beaucoup et s'aligne
+            avec mes ambitions, j’apporterais mon expertise technique et opérationnelle, en
+            collaboration avec des partenaires experts dans leurs domaines respectifs.
           </p>
         </div>
       </div>
