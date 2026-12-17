@@ -1,4 +1,12 @@
+.presentation-track {
+  /* hauteur = section collée + une zone de scroll par rubrique */
+  height: calc(100vh + 4 * 45vh);
+  width: 100%;
+}
+
 .home-section-présentation {
+  position: sticky;
+  top: 110px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -69,8 +77,7 @@
   color: var(--bleu-900);
 }
 
-.presentation-tab:focus-visible,
-.presentation-btn:focus-visible {
+.presentation-tab:focus-visible {
   outline: 3px solid var(--bleu-500);
   outline-offset: 3px;
 }
@@ -80,8 +87,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  min-height: 500px;
-  padding: 40px;
+  padding: 32px 40px;
   border: 1px solid var(--bleu-100);
   border-radius: 20px;
   background: var(--bleu-50);
@@ -89,48 +95,36 @@
 
 .presentation-panel {
   display: flex;
-  flex-wrap: wrap;
-  gap: 56px;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.presentation-panel {
+  animation: presentation-in 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes presentation-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 .presentation-side {
-  flex: 1 1 280px;
-  max-width: 340px;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.presentation-number {
-  font-family: var(--font-display);
-  font-size: 112px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--bleu-300);
 }
 
 .home-section-présentation .presentation-side h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--bleu-700);
-}
-
-.presentation-headline {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 1.2;
   color: var(--bleu-900);
 }
 
 .presentation-text {
-  flex: 999 1 440px;
   min-width: 0;
-  max-width: 760px;
-  padding-top: 8px;
+  max-width: none;
   font-size: 16px;
   line-height: 1.7;
   color: var(--black-800);
@@ -138,32 +132,6 @@
 
 .presentation-text p {
   margin: 0 0 18px;
-}
-
-.presentation-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.presentation-btn {
-  height: 44px;
-  padding: 0 22px;
-  border: 1px solid var(--bleu-300);
-  border-radius: 22px;
-  background: var(--bleu-50);
-  color: var(--bleu-900);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.presentation-btn-primary {
-  border-color: var(--bleu-700);
-  background: var(--bleu-700);
-  color: var(--bleu-50);
 }
 
 @media (max-width: 720px) {
@@ -182,15 +150,7 @@
   }
 
   .presentation-panel {
-    gap: 24px;
-  }
-
-  .presentation-number {
-    font-size: 80px;
-  }
-
-  .presentation-headline {
-    font-size: 26px;
+    gap: 16px;
   }
 }
 
@@ -204,5 +164,9 @@
   .presentation-tab,
   .presentation-tab-indicator {
     transition: none;
+  }
+
+  .presentation-panel {
+    animation: none;
   }
 }

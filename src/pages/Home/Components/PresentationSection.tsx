@@ -1,5 +1,5 @@
 import '../style/presensationSection.css'
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, RefObject } from 'react'
 
 type PresentationSectionProps = {
@@ -48,63 +48,94 @@ const STEPS = [
   },
 ]
 
+const STICKY_TOP = 110
+
 export default function PresentationSection({ titleRef }: PresentationSectionProps) {
   const [index, setIndex] = useState(0)
+  const trackRef = useRef<HTMLDivElement | null>(null)
+  const stickyRef = useRef<HTMLElement | null>(null)
   const step = STEPS[index]
-  const go = (n: number) => setIndex((n + STEPS.length) % STEPS.length)
+
+  // Distance de scroll disponible tant que la section est « collée »
+  const getScrollRange = () => {
+    const track = trackRef.current
+    const sticky = stickyRef.current
+    if (!track || !sticky) return 0
+    return Math.max(1, track.offsetHeight - sticky.offsetHeight)
+  }
+
+  // Le défilement de la page pilote l'onglet actif
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const track = trackRef.current
+      if (!track) return
+      const scrolled = STICKY_TOP - track.getBoundingClientRect().top
+      const ratio = Math.min(Math.max(scrolled / getScrollRange(), 0), 0.9999)
+      setIndex(Math.floor(ratio * STEPS.length))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  // Clic sur un onglet / bouton : on défile jusqu'à l'étape correspondante
+  const go = useCallback((n: number) => {
+    const target = (n + STEPS.length) % STEPS.length
+    const track = trackRef.current
+    if (!track) return
+    const trackTop = track.getBoundingClientRect().top + window.scrollY
+    const top = trackTop - STICKY_TOP + ((target + 0.5) / STEPS.length) * getScrollRange()
+    window.scrollTo({ top, behavior: 'smooth' })
+  }, [])
 
   return (
-    <section className="home-section-présentation">
-      <h1 id="home-presentation" ref={titleRef}>
-        Présentation
-      </h1>
-      <nav
-        className="presentation-tabs"
-        aria-label="Rubriques de la présentation"
-        style={{ '--active-index': index } as CSSProperties}
-      >
-        <span className="presentation-tab-indicator" aria-hidden="true" />
-        {STEPS.map((s, i) => (
-          <button
-            key={s.label}
-            type="button"
-            className="presentation-tab"
-            aria-pressed={i === index}
-            aria-label={s.title}
-            onClick={() => go(i)}
-          >
-            {s.label}
-          </button>
-        ))}
-      </nav>
-      <div className="presentation-card">
-        <div className="presentation-panel">
-          <div className="presentation-side">
-            <div className="presentation-number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
+    <div className="presentation-track" ref={trackRef}>
+      <section className="home-section-présentation" ref={stickyRef}>
+        <h1 id="home-presentation" ref={titleRef}>
+          Présentation
+        </h1>
+        <nav
+          className="presentation-tabs"
+          aria-label="Rubriques de la présentation"
+          style={{ '--active-index': index } as CSSProperties}
+        >
+          <span className="presentation-tab-indicator" aria-hidden="true" />
+          {STEPS.map((s, i) => (
+            <button
+              key={s.label}
+              type="button"
+              className="presentation-tab"
+              aria-pressed={i === index}
+              aria-label={s.title}
+              onClick={() => go(i)}
+            >
+              {s.label}
+            </button>
+          ))}
+        </nav>
+        <div className="presentation-card">
+          <div className="presentation-panel" key={index}>
+            <div className="presentation-side">
+              <h2>{step.title}</h2>
             </div>
-            <h2>{step.title}</h2>
-            <p className="presentation-headline">{step.headline}</p>
-          </div>
-          <div className="presentation-text">
-            {step.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
+            <div className="presentation-text">
+              {step.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
           </div>
         </div>
-        <div className="presentation-actions">
-          <button type="button" className="presentation-btn" onClick={() => go(index - 1)}>
-            Précédent
-          </button>
-          <button
-            type="button"
-            className="presentation-btn presentation-btn-primary"
-            onClick={() => go(index + 1)}
-          >
-            Suivant
-          </button>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }
